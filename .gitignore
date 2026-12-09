@@ -1,0 +1,19 @@
+node_modules
+.next
+out
+build
+coverage
+playwright-report
+test-results
+.env
+.env.local
+.env.*.local
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
+.vercel
+supabase/.temp
+.e2e-links.json
+
+# Material de referência privado (fotos reais da família) — nunca versionar
+/references

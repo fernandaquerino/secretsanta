@@ -1,0 +1,324 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-pinheiro: #183d2c;
+  --color-pinheiro-escuro: #0f2a1e;
+  --color-natal: #b52c36;
+  --color-natal-escuro: #8a1f28;
+  --color-creme: #fff0d5;
+  --color-creme-escuro: #f6ddb0;
+  --color-dourado: #e8bf67;
+  --color-dourado-escuro: #c79a3e;
+  --color-alegre: #438a57;
+  --color-tinta: #2a1a14;
+
+  --font-display: var(--font-lilita), 'Arial Rounded MT Bold', system-ui, sans-serif;
+  --font-round: var(--font-fredoka), 'Arial Rounded MT Bold', system-ui, sans-serif;
+  --font-body: var(--font-nunito), system-ui, sans-serif;
+  --font-script: var(--font-dancing), 'Brush Script MT', cursive;
+
+  /* tons quentes das caricaturas e da capa */
+  --color-madeira: #6b3f22;
+  --color-madeira-escura: #3f2312;
+  --color-noite: #1b120c;
+  --color-luz: #ffd27a;
+
+  --shadow-sticker: 4px 4px 0 0 #2a1a14;
+  --shadow-sticker-lg: 6px 6px 0 0 #2a1a14;
+  --shadow-sticker-sm: 2px 2px 0 0 #2a1a14;
+
+  --animate-wiggle: wiggle 1.8s ease-in-out infinite;
+  --animate-bob: bob 2.4s ease-in-out infinite;
+  --animate-blink: blink 1.2s steps(2, jump-none) infinite;
+  --animate-fall: fall linear infinite;
+  --animate-sway: sway 3.2s ease-in-out infinite;
+  --animate-twinkle: twinkle 2.6s ease-in-out infinite;
+  --animate-spin-slow: spin 18s linear infinite;
+  --animate-pop: pop-in 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+
+  @keyframes sway {
+    0%, 100% { transform: rotate(-2.5deg) translateY(0); }
+    50% { transform: rotate(2.5deg) translateY(-4px); }
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.35; transform: scale(0.85); }
+    50% { opacity: 1; transform: scale(1.1); }
+  }
+  @keyframes pop-in {
+    0% { opacity: 0; transform: scale(0.4) rotate(-12deg); }
+    100% { opacity: 1; transform: scale(1) rotate(0); }
+  }
+
+  @keyframes wiggle {
+    0%, 100% { transform: rotate(-3deg); }
+    50% { transform: rotate(3deg); }
+  }
+  @keyframes bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+  @keyframes blink {
+    0% { opacity: 1; filter: brightness(1.15); }
+    100% { opacity: 0.35; filter: brightness(0.7); }
+  }
+  @keyframes fall {
+    0% { transform: translate3d(0, -10vh, 0) rotate(0deg); }
+    100% { transform: translate3d(2rem, 110vh, 0) rotate(360deg); }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  body {
+    font-family: var(--font-body);
+    color: var(--color-tinta);
+    background-color: var(--color-creme);
+    /* papel de presente creme com bolinhas discretas */
+    background-image:
+      radial-gradient(circle at 12px 12px, rgb(181 44 54 / 0.07) 3px, transparent 3.5px),
+      radial-gradient(circle at 36px 36px, rgb(67 138 87 / 0.08) 3px, transparent 3.5px);
+    background-size: 48px 48px;
+    min-height: 100dvh;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    letter-spacing: 0.01em;
+    line-height: 1.05;
+  }
+  :focus-visible {
+    outline: 4px solid var(--color-dourado);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  ::selection {
+    background: var(--color-dourado);
+    color: var(--color-tinta);
+  }
+}
+
+@layer components {
+  /* Botão adesivo: grande, contorno de tinta, sombra dura */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 3.5rem;
+    padding: 0.85rem 1.4rem;
+    border: 3px solid var(--color-tinta);
+    border-radius: 1.1rem;
+    font-family: var(--font-round);
+    font-weight: 700;
+    font-size: 1.15rem;
+    line-height: 1.15;
+    box-shadow: var(--shadow-sticker);
+    transition: transform 120ms ease, box-shadow 120ms ease, background-color 120ms ease;
+    text-align: center;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .btn:hover { transform: translate(-1px, -1px); box-shadow: var(--shadow-sticker-lg); }
+  .btn:active { transform: translate(3px, 3px); box-shadow: 0 0 0 0 var(--color-tinta); }
+  .btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; box-shadow: var(--shadow-sticker-sm); }
+  .btn-red { background: var(--color-natal); color: var(--color-creme); }
+  .btn-green { background: var(--color-alegre); color: #fff; }
+  .btn-pine { background: var(--color-pinheiro); color: var(--color-creme); }
+  .btn-gold { background: var(--color-dourado); color: var(--color-tinta); }
+  .btn-cream { background: var(--color-creme); color: var(--color-tinta); }
+  .btn-white { background: #fff; color: var(--color-tinta); }
+  .btn-sm { min-height: 2.75rem; padding: 0.5rem 0.9rem; font-size: 1rem; border-radius: 0.85rem; }
+  .btn-xl { min-height: 4.5rem; font-size: 1.35rem; padding: 1rem 1.6rem; border-radius: 1.4rem; }
+
+  .card {
+    background: #fffaf0;
+    border: 3px solid var(--color-tinta);
+    border-radius: 1.5rem;
+    box-shadow: var(--shadow-sticker-lg);
+  }
+
+  .field-label {
+    display: block;
+    font-family: var(--font-round);
+    font-weight: 700;
+    font-size: 1.05rem;
+    margin-bottom: 0.35rem;
+  }
+  .field {
+    width: 100%;
+    min-height: 3.25rem;
+    border: 3px solid var(--color-tinta);
+    border-radius: 0.9rem;
+    background: #fff;
+    padding: 0.7rem 0.9rem;
+    font-size: 1.1rem;
+    color: var(--color-tinta);
+  }
+  .field:focus { outline: 4px solid var(--color-dourado); outline-offset: 1px; }
+  .field[aria-invalid='true'] { border-color: var(--color-natal); background: #fff5f5; }
+  textarea.field { min-height: 6rem; }
+
+  .sticker {
+    display: inline-block;
+    border: 3px solid var(--color-tinta);
+    border-radius: 999px;
+    padding: 0.2rem 0.85rem;
+    font-family: var(--font-round);
+    font-weight: 700;
+    box-shadow: var(--shadow-sticker-sm);
+  }
+
+  .polaroid {
+    background: #fff;
+    padding: 0.7rem 0.7rem 2.6rem;
+    border: 2px solid rgb(42 26 20 / 0.15);
+    box-shadow: 0 10px 25px -8px rgb(42 26 20 / 0.45);
+  }
+
+  /* papel pautado da cartinha */
+  .letter-paper {
+    background-color: #fffdf6;
+    background-image:
+      linear-gradient(90deg, transparent 2.6rem, rgb(181 44 54 / 0.35) 2.6rem, rgb(181 44 54 / 0.35) calc(2.6rem + 2px), transparent calc(2.6rem + 2px)),
+      repeating-linear-gradient(180deg, transparent 0, transparent 2.15rem, rgb(67 138 87 / 0.22) 2.15rem, rgb(67 138 87 / 0.22) calc(2.15rem + 1px));
+  }
+  /* borda de envelope aéreo */
+  .airmail {
+    border: 10px solid transparent;
+    border-image: repeating-linear-gradient(45deg, var(--color-natal) 0 14px, #fff 14px 28px, var(--color-alegre) 28px 42px, #fff 42px 56px) 10;
+  }
+
+  .wrap-paper-red {
+    background-color: var(--color-natal);
+    background-image:
+      radial-gradient(circle at 10px 10px, rgb(255 240 213 / 0.35) 2.5px, transparent 3px),
+      radial-gradient(circle at 30px 30px, rgb(232 191 103 / 0.45) 2.5px, transparent 3px);
+    background-size: 40px 40px;
+  }
+  .wrap-paper-green {
+    background-color: var(--color-alegre);
+    background-image:
+      repeating-linear-gradient(45deg, rgb(255 255 255 / 0.12) 0 10px, transparent 10px 20px);
+  }
+  .wrap-paper-pine {
+    background-color: var(--color-pinheiro);
+    background-image:
+      radial-gradient(circle at 14px 14px, rgb(232 191 103 / 0.35) 2px, transparent 2.5px);
+    background-size: 28px 28px;
+  }
+  /* ---- direção de arte das caricaturas: luz quente, veludo, madeira ---- */
+
+  /* noite dourada: fundo escuro e quente com luzinhas desfocadas */
+  .bokeh {
+    background-color: #1f1610;
+    background-image:
+      radial-gradient(circle at 12% 18%, rgb(255 205 120 / 0.55) 0, transparent 9%),
+      radial-gradient(circle at 82% 12%, rgb(255 190 100 / 0.45) 0, transparent 8%),
+      radial-gradient(circle at 70% 70%, rgb(255 215 140 / 0.35) 0, transparent 11%),
+      radial-gradient(circle at 25% 80%, rgb(232 120 80 / 0.3) 0, transparent 10%),
+      radial-gradient(circle at 50% 40%, rgb(255 230 170 / 0.18) 0, transparent 22%),
+      radial-gradient(ellipse at 50% 120%, rgb(24 61 44 / 0.95) 0, transparent 60%),
+      linear-gradient(180deg, #2a1c12 0%, #1b120c 55%, #183d2c 130%);
+  }
+
+  /* veludo vermelho do Papai Noel */
+  .velvet {
+    background-color: var(--color-natal);
+    background-image:
+      radial-gradient(ellipse at 30% 0%, rgb(255 255 255 / 0.18) 0, transparent 55%),
+      linear-gradient(180deg, #c8323d 0%, #a3252f 70%, #861d26 100%);
+  }
+
+  /* barra de pelúcia branca (punho/gorro) */
+  .fur-trim {
+    position: relative;
+  }
+  .fur-trim::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -10px;
+    height: 18px;
+    background:
+      radial-gradient(circle at 10px 6px, #fff 7px, transparent 7.5px) 0 0 / 20px 14px repeat-x,
+      linear-gradient(#fff, #f3ece2);
+    background-size: 20px 14px, 100% 8px;
+    background-position: 0 6px, 0 0;
+    background-repeat: repeat-x, no-repeat;
+    filter: drop-shadow(0 2px 1px rgb(42 26 20 / 0.25));
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* toalha xadrez (tartan) da mesa da ceia */
+  .tartan {
+    background-color: #a3232d;
+    background-image:
+      repeating-linear-gradient(90deg, rgb(20 50 35 / 0.45) 0 14px, transparent 14px 56px),
+      repeating-linear-gradient(0deg, rgb(20 50 35 / 0.45) 0 14px, transparent 14px 56px),
+      repeating-linear-gradient(90deg, rgb(255 240 213 / 0.35) 0 2px, transparent 2px 28px),
+      repeating-linear-gradient(0deg, rgb(255 240 213 / 0.35) 0 2px, transparent 2px 28px);
+  }
+
+  /* placa de madeira como a "Família Querino" da capa */
+  .wood {
+    background-color: var(--color-madeira);
+    background-image:
+      repeating-linear-gradient(176deg, rgb(255 255 255 / 0.05) 0 2px, transparent 2px 9px),
+      repeating-linear-gradient(183deg, rgb(0 0 0 / 0.12) 0 1px, transparent 1px 14px),
+      linear-gradient(180deg, #84502d 0%, #6b3f22 50%, #57311a 100%);
+    border: 4px solid var(--color-madeira-escura);
+    box-shadow:
+      inset 0 0 0 3px rgb(232 191 103 / 0.55),
+      inset 0 2px 12px rgb(0 0 0 / 0.35),
+      0 10px 24px -8px rgb(0 0 0 / 0.6);
+  }
+
+  /* moldura adesivo: contorno branco grosso das caricaturas */
+  .sticker-frame {
+    background: #fff;
+    padding: 7px;
+    border-radius: 1.75rem;
+    box-shadow:
+      0 0 0 3px var(--color-tinta),
+      0 14px 30px -10px rgb(0 0 0 / 0.55);
+  }
+  .sticker-frame > img {
+    border-radius: calc(1.75rem - 7px);
+  }
+
+  /* nome em script dourado, como o letreiro da capa */
+  .gold-script {
+    font-family: var(--font-script);
+    font-weight: 700;
+    color: var(--color-luz);
+    text-shadow:
+      0 2px 0 var(--color-madeira-escura),
+      0 0 18px rgb(255 210 122 / 0.45);
+  }
+  /* nome "bordado no avental" */
+  .apron-script {
+    font-family: var(--font-script);
+    font-weight: 700;
+    color: var(--color-natal);
+  }
+
+  .wrap-paper-gold {
+    background-color: var(--color-dourado);
+    background-image:
+      repeating-linear-gradient(-45deg, rgb(181 44 54 / 0.18) 0 8px, transparent 8px 22px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

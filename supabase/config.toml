@@ -1,0 +1,35 @@
+# Configuração para o Supabase CLI (desenvolvimento local: `npx supabase start`).
+project_id = "querinoel"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public"]
+extra_search_path = ["public"]
+max_rows = 1000
+
+[db]
+port = 54322
+major_version = 15
+
+[studio]
+enabled = true
+port = 54323
+
+[storage]
+enabled = true
+file_size_limit = "15MiB"
+
+[auth]
+enabled = true
+site_url = "http://localhost:3000"
+# Participantes não têm conta; só o admin usa e-mail/senha.
+enable_signup = false
+minimum_password_length = 10
+
+[auth.email]
+enable_signup = false
+enable_confirmations = false
+
+[auth.rate_limit]
+sign_in_sign_ups = 10
